@@ -5,7 +5,7 @@ To upgrade, open **Panel settings → Updates → Update now**, or run the insta
 
 ## 0.4.1 — 2026-12-10
 
-A security fix, alerts through your NVMA ID, cron jobs that no longer slow websites down at the start of every minute, and a public demo that is safe to leave on the Internet.
+A security fix, alerts through your NVMA ID, and cron jobs that no longer slow websites down at the start of every minute.
 
 ### Security
 - **A HEAD request could change things.** A few API addresses serve a read and a change at one address and told them apart
@@ -23,13 +23,6 @@ A security fix, alerts through your NVMA ID, cron jobs that no longer slow websi
   connects and at every sign-in, so NVMA support can see which build a server runs. The NVMA ID card says so.
 
 ### Changed
-- **The public demo (`nvma demo`) is for looking only.** One published account is shared by everybody, so every request
-  that is not a read is refused, except signing in and out and asking the built-in assistant; an address added in a later
-  version is closed on the demo until it is listed as safe. The demo no longer hands out files, opens no connection a
-  visitor chooses, shows a made-up server instead of the CPU, memory, disk and uptime of the machine it runs on, keeps no
-  visitor's address, and limits sign-ins per address. It refuses to start as root or in the panel's own group, and its
-  systemd unit runs it as a throwaway user that can reach nothing outside the machine.
-- `nvma demo --entry ""` serves the demo at the root of its own domain.
 - **Cron jobs no longer all start in the same second.** A website's job that runs every minute or every few minutes (the
   Laravel scheduler, for one) now starts a few seconds into the minute, at a second fixed for that job, and at low
   priority, so the websites keep answering quickly while the jobs run. On a small server with several Laravel sites, pages
