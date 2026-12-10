@@ -3,6 +3,44 @@
 All notable changes to NVMA Panel. Versions follow [Semantic Versioning](https://semver.org/).
 To upgrade, open **Panel settings → Updates → Update now**, or run the install command with `--upgrade`.
 
+## 0.4.1 — 2026-12-10
+
+A security fix, alerts through your NVMA ID, cron jobs that no longer slow websites down at the start of every minute, and a public demo that is safe to leave on the Internet.
+
+### Security
+- **A HEAD request could change things.** A few API addresses serve a read and a change at one address and told them apart
+  by the request method. A request with the method HEAD was taken for the change, without the token a change needs: an
+  administrator's session could write a website's custom nginx file that way, and a signed-in account without administrator
+  rights could start the installation of a Node.js version. Nobody who is not signed in could do either. HEAD is now always
+  a read, for every address. Upgrade when you have accounts on the panel that are not yours.
+
+### Added
+- **Alerts to your NVMA ID.** A server connected to an NVMA ID can send its alerts there (Monitoring → Alerts → "Also send
+  to my NVMA ID"): overload, a failed service or backup, a website that stops answering, a certificate about to expire. They
+  arrive by the channels you chose at id.nvma.site, Telegram by default, with no bot of your own. A server connected before
+  this version has to be connected again once.
+- A connected server now tells NVMA ID its panel version, operating system, processor type, kernel version and name when it
+  connects and at every sign-in, so NVMA support can see which build a server runs. The NVMA ID card says so.
+
+### Changed
+- **The public demo (`nvma demo`) is for looking only.** One published account is shared by everybody, so every request
+  that is not a read is refused, except signing in and out and asking the built-in assistant; an address added in a later
+  version is closed on the demo until it is listed as safe. The demo no longer hands out files, opens no connection a
+  visitor chooses, shows a made-up server instead of the CPU, memory, disk and uptime of the machine it runs on, keeps no
+  visitor's address, and limits sign-ins per address. It refuses to start as root or in the panel's own group, and its
+  systemd unit runs it as a throwaway user that can reach nothing outside the machine.
+- `nvma demo --entry ""` serves the demo at the root of its own domain.
+- **Cron jobs no longer all start in the same second.** A website's job that runs every minute or every few minutes (the
+  Laravel scheduler, for one) now starts a few seconds into the minute, at a second fixed for that job, and at low
+  priority, so the websites keep answering quickly while the jobs run. On a small server with several Laravel sites, pages
+  were a few seconds slower at the start of every minute. Jobs that must start on the minute can keep doing so ("Start at
+  second 0"); root jobs and jobs at fixed times are unchanged. Existing jobs get the new timing after the upgrade.
+
+### Fixed
+- Pausing or resuming a cron job with its switch on the Cron page failed with "invalid schedule".
+- The limit on questions to the assistant and on MCP calls was cleared for everyone once more than 2,000 addresses or
+  accounts were being counted.
+
 ## 0.4.0 — 2026-11-27
 
 PHP 8.5, an assistant inside the panel, and a way for AI tools to work with your server.
