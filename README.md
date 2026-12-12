@@ -1,11 +1,11 @@
-<p align="center"><img src="https://app.nvma.site/controlpanel/assets/icon-192.png" alt="NVMA Panel" width="96" height="96"></p>
+<p align="center"><img src="https://panel.nvma.site/assets/icon-192.png" alt="NVMA Panel" width="96" height="96"></p>
 
 # NVMA Panel
 
 **The lightweight control panel for your VPS/Server.** Websites, databases, email, Node/Go apps and game servers from one
 clean interface.
 
-[Website](https://app.nvma.site/controlpanel/) · [Guide](https://app.nvma.site/controlpanel/docs/) · [Plans](https://license.nvma.site/) · [Changelog](CHANGELOG.md) · [Issues](../../issues) · [Tiếng Việt](#tiếng-việt)
+[Website](https://panel.nvma.site/) · [Guide](https://panel.nvma.site/docs/) · [Plans](https://license.nvma.site/) · [Changelog](CHANGELOG.md) · [Issues](../../issues) · [Tiếng Việt](#tiếng-việt)
 
 > This repository hosts the installer, the release packages and the issue tracker.
 
@@ -85,7 +85,7 @@ Installer, scripts and documentation in this repository: **MIT**. The NVMA Panel
 **Control panel nhẹ cho VPS/Server của bạn.** Website, database, email, ứng dụng Node/Go và game server trên một giao diện
 gọn gàng.
 
-[Trang sản phẩm](https://app.nvma.site/controlpanel/) · [Hướng dẫn](https://app.nvma.site/controlpanel/docs/?lang=vi) · [Bảng giá](https://license.nvma.site/) · [Nhật ký thay đổi](CHANGELOG.md) · [Báo lỗi](../../issues)
+[Trang sản phẩm](https://panel.nvma.site/) · [Hướng dẫn](https://panel.nvma.site/docs/?lang=vi) · [Bảng giá](https://license.nvma.site/) · [Nhật ký thay đổi](CHANGELOG.md) · [Báo lỗi](../../issues)
 
 > Repository này chứa trình cài, các bản phát hành và nơi báo lỗi.
 
