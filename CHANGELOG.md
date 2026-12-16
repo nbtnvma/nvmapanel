@@ -3,6 +3,45 @@
 All notable changes to NVMA Panel. Versions follow [Semantic Versioning](https://semver.org/).
 To upgrade, open **Panel settings → Updates → Update now**, or run the install command with `--upgrade`.
 
+## 0.4.2 — 2026-12-16
+
+### Changed
+- **Alerts on Free.** The Free edition now sends the essential alerts to the NVMA ID the server is connected to
+  (Monitoring → Alerts): a website whose health path stops answering, and when it is back; a disk 90% full or more; a
+  certificate that expires within 7 days; a failed backup; a failed service. The thresholds are fixed and at most 30
+  alerts leave a day. Pro keeps everything else: your own Telegram bot, your own thresholds for CPU, memory, disk and
+  certificates, the other alerts and webhooks. Settings saved on a paid edition stay stored and apply again after an
+  upgrade.
+- **Website disk usage.** Websites → Disk usage showed 0 B for every site. The panel now measures each website folder
+  every 6 hours (code, uploads and releases; databases, logs and backups are not counted) and shows when it was
+  measured. A website's overview has **Measure now**; a site that was not measured yet says so instead of showing 0 B.
+- The Firewall page lists the ports an installed service opens (FTP and its passive range, TURN, DNS, mail), marked
+  "Service". They were open but not shown.
+
+### Fixed
+- After a reboot, SSH and cloud-init could fail to start (Ubuntu 24.04 starts SSH from a socket): the panel firewall
+  unit made a boot ordering loop and systemd dropped them to break it. The unit now starts before the network like the
+  system nftables unit; the panel rewrites an older unit by itself, without reloading the firewall rules.
+- Dashboard network: the speed showed about 0 B/s and the "Total" line showed a speed. The card now shows the current
+  speed and the traffic since the server started. The network chart under Monitoring showed almost nothing for the same
+  reason.
+- CPU % and network speed are no longer skewed when several pages ask for them at once. The first CPU figure after
+  signing in is no longer 0 %, and the per-minute history and the CPU alert measure whole minutes again.
+- On Debian and Ubuntu, MariaDB was listed twice in the services (as MariaDB and as MySQL, which is the same service
+  there).
+- PHP extensions: Sodium showed as "Not in this PHP build" on Debian and Ubuntu, where it is built into PHP.
+- Websites list: a site waiting for automatic SSL (DNS not pointing here yet) or whose SSL failed showed "No SSL". It
+  now shows that it is waiting or that it failed.
+- Databases: when the database server is stopped, sizes show "—" instead of 0 B.
+- Account → Sessions showed an end up to 30 days away; it now shows the real one (every session ends after 7 days at
+  most). Settings → Session length now refuses values outside 1–168 hours instead of silently resetting them to 12.
+- Errors for numbers that are not ports (backup copies and hour, DNS TTL and priority, mailbox quota, alert thresholds,
+  app instances, stop timeout, memory and CPU limits, rate limit) said "Port must be between 1 and 65535". They now
+  give the allowed range, on the right field. A wrong relay port says which ports are allowed.
+- Files: sorting by date at the top level (a user with several websites) broke the page.
+- Small display fixes: "1 cores" on the dashboard, a missing space in API token details, the page title of a missing
+  page ("Sign in"), and worker start times in the Laravel tab now follow the panel language.
+
 ## 0.4.1 — 2026-12-10
 
 A security fix, alerts through your NVMA ID, and cron jobs that no longer slow websites down at the start of every minute.

@@ -21,8 +21,8 @@ curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/latest/download/install
 
 The panel address and the admin password are printed at the end and saved to `/root/nvma-credentials.txt`.
 
-- **Current release: 0.4.1.** A specific version:
-  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.4.1/install.sh | sudo bash`
+- **Current release: 0.4.2.** A specific version:
+  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.4.2/install.sh | sudo bash`
 - If your provider has a **firewall in its dashboard** (always on Oracle Cloud, AWS, Google Cloud and Azure; optional at
   many VPS providers), allow ports 80, 443, the panel port (printed by the installer) and **the panel port + 1**
   (phpMyAdmin/Adminer) there too.
@@ -77,6 +77,9 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open a 
 
 Installer, scripts and documentation in this repository: **MIT**. The NVMA Panel software (binaries in Releases):
 **proprietary EULA**; the Free edition is free to use on any number of servers. See [LICENSE](LICENSE).
+Using NVMA Panel is also covered by the [NVMA Panel terms](https://legal.nvma.site/panel/terms), the
+[Terms of Service](https://legal.nvma.site/terms-of-service) and the [Privacy Policy](https://legal.nvma.site/privacy-policy).
+Service status: [status.nvma.site](https://status.nvma.site/).
 
 ---
 
@@ -101,8 +104,8 @@ curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/latest/download/install
 
 Cài xong, địa chỉ panel và mật khẩu admin được in ra màn hình và lưu ở `/root/nvma-credentials.txt`.
 
-- **Bản hiện tại: 0.4.1.** Cài một phiên bản cụ thể:
-  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.4.1/install.sh | sudo bash`
+- **Bản hiện tại: 0.4.2.** Cài một phiên bản cụ thể:
+  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.4.2/install.sh | sudo bash`
 - Nếu nhà cung cấp có **tường lửa trong trang quản trị** (Oracle Cloud, AWS, Google Cloud, Azure luôn có; nhiều nhà cung cấp
   VPS có tuỳ chọn này), mở cả ở đó các cổng 80, 443, cổng panel (trình cài in ra) và **cổng panel + 1** (phpMyAdmin/Adminer).
 - Tuỳ chọn: `--port`, `--entry`, `--admin`, `--password`, `--php 8.4|none`, `--email`, `--domain`, `--no-firewall`, `--swap`,
@@ -156,3 +159,6 @@ Báo lỗ hổng: xem [SECURITY.md](SECURITY.md). Vui lòng không mở issue c�
 
 Trình cài, script và tài liệu trong repo này: **MIT**. Phần mềm NVMA Panel (binary trong Releases): **EULA độc quyền**; bản
 Free dùng miễn phí trên số máy chủ không giới hạn. Xem [LICENSE](LICENSE).
+Khi dùng NVMA Panel, bạn cũng đồng ý với [Điều khoản NVMA Panel](https://legal.nvma.site/panel/terms?lang=vi),
+[Điều khoản dịch vụ](https://legal.nvma.site/terms-of-service?lang=vi) và [Chính sách quyền riêng tư](https://legal.nvma.site/privacy-policy?lang=vi).
+Trạng thái dịch vụ: [status.nvma.site](https://status.nvma.site/).
