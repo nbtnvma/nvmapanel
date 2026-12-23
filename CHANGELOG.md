@@ -3,6 +3,59 @@
 All notable changes to NVMA Panel. Versions follow [Semantic Versioning](https://semver.org/).
 To upgrade, open **Panel settings → Updates → Update now**, or run the install command with `--upgrade`.
 
+## 0.5.0 — 2026-12-23
+
+### Added
+- **WordPress in one click.** Websites → Add website has a WordPress preset, and every empty PHP website has a
+  WordPress tab with one form: site title, administrator and language. The panel creates the database, downloads
+  WordPress from wordpress.org, writes `wp-config.php` readable by that website only, turns on pretty permalinks and
+  runs the scheduler from a cron job every 5 minutes. The install only writes into an empty website. All editions.
+- **WordPress tab for every WordPress site**, including the ones you uploaded yourself: version, plugins and themes
+  with waiting updates; update WordPress, all plugins, all themes or one plugin; verify the core files against the
+  checksums published by wordpress.org; maintenance mode; warnings for WP_DEBUG shown to visitors, an `http://`
+  address on a site with SSL, and wp-cron turned off with nothing running it.
+- **Sign in to WordPress from the panel.** One click opens the dashboard as an administrator, without a password. The
+  link works once for one minute and the sign-in is written to the activity log.
+- **Redis object cache for WordPress**, connected with the website's own Redis user and key prefix, so websites on
+  the same server cannot read or empty each other's cache.
+- **WP-CLI** as a module (Apps & services), installed with the first WordPress and always run as the website's user.
+- **Restore test for backups.** One button restores a backup into scratch space, the files into a temporary folder
+  and each database into a temporary database, counts what came back and removes it again, without touching the
+  live website. The result stays next to the backup. A backup plan can run the test on its newest copy once a week
+  and alerts you when a backup turns out not to be restorable. All editions.
+- **Import from cPanel.** Websites → Import from cPanel reads a cPanel account backup (`backup-…_user.tar.gz` or
+  `cpmove-user.tar.gz`) that you copied to the server, lists its domains and MySQL databases, and moves one
+  domain into an empty website: files copied by the website's own user, each database created new and loaded by
+  its own user, and a WordPress pointed at its new database. Mailboxes, DNS records, certificates and cron jobs
+  are not imported. Read as cPanel documents the format and tested with archives built to that layout; not yet
+  run against backups from many hosting companies, so tell us when one of yours is not read. All editions.
+- **Install guides per provider** on the product page (AWS, Google Cloud, Azure, Oracle Cloud, DigitalOcean, Hetzner,
+  Vultr, Akamai and more), each marked as installed there by us or written from the provider's documentation, and a
+  user data script that installs the panel while the server is created.
+- **Ubuntu 26.04 LTS** is accepted by the installer. It has not been run on a real server yet; the table on the
+  product page says which systems were, and when.
+- More providers are recognised on the dashboard and in the firewall hints: Huawei Cloud, Open Telekom Cloud,
+  Scaleway, UpCloud, Exoscale, Outscale, Yandex Cloud, Selectel, netcup, CloudSigma and OpenStack-based clouds.
+
+### Changed
+- The installer waits for up to five minutes when a new server is still running its first-boot package updates, and
+  when nobody is at the terminal (user data, provisioning tools) it names the credentials file without printing the
+  password into logs.
+- A staging copy of a WordPress website gets its own database settings and address, loses the object cache drop-in
+  of the live site and asks search engines not to index it.
+- **PHP packages on Ubuntu** now come from packages.sury.org. The `ppa:ondrej/php` archive that Ubuntu servers used
+  was frozen by its maintainer in November 2026 and publishes at the new address instead. The upgrade switches an
+  existing server over (installed PHP versions stay as they are); `nvma setup php-repo` does the same by hand.
+- Wording: NVMA Panel is the control panel for a cloud instance, a VPS or a dedicated server.
+
+### Security
+- **SQL files are loaded without privileges.** The `mysql` and `psql` clients run shell commands they find in the
+  file they load. An SQL file imported into a database (Databases → Import) was loaded by a client running as
+  root, so somebody with an account on the panel and a database could run commands on the server. Imports, restore
+  tests and the cPanel import now run the client as an unprivileged account, signed in as a database user with
+  rights on that one database, and in the client's sandbox mode where it has one. Servers where only the
+  administrator has an account were not exposed. Upgrade if other people have accounts on your panel.
+
 ## 0.4.2 — 2026-12-16
 
 ### Changed

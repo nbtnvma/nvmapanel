@@ -2,7 +2,7 @@
 
 # NVMA Panel
 
-**The lightweight control panel for your VPS/Server.** Websites, databases, email, Node/Go apps and game servers from one
+**The lightweight control panel for your Cloud/VPS/Server.** Websites, databases, email, Node/Go apps and game servers from one
 clean interface.
 
 [Website](https://panel.nvma.site/) · [Guide](https://panel.nvma.site/docs/) · [Plans](https://license.nvma.site/) · [Changelog](CHANGELOG.md) · [Issues](../../issues) · [Tiếng Việt](#tiếng-việt)
@@ -11,7 +11,7 @@ clean interface.
 
 ## Install
 
-On a **freshly installed** VPS, cloud server or dedicated server running Ubuntu 22.04 / 24.04, Debian 12 / 13, AlmaLinux 9,
+On a **freshly installed** cloud instance, VPS or dedicated server running Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, AlmaLinux 9,
 Rocky Linux 9 or Oracle Linux 9 (amd64 or arm64; KVM, Xen, VMware, Hyper-V or bare metal; 512 MB of RAM, 1 GB recommended;
 not an OpenVZ/LXC container):
 
@@ -21,11 +21,13 @@ curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/latest/download/install
 
 The panel address and the admin password are printed at the end and saved to `/root/nvma-credentials.txt`.
 
-- **Current release: 0.4.2.** A specific version:
-  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.4.2/install.sh | sudo bash`
+- **Current release: 0.5.0.** A specific version:
+  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.5.0/install.sh | sudo bash`
 - If your provider has a **firewall in its dashboard** (always on Oracle Cloud, AWS, Google Cloud and Azure; optional at
   many VPS providers), allow ports 80, 443, the panel port (printed by the installer) and **the panel port + 1**
   (phpMyAdmin/Adminer) there too.
+- Step by step for AWS, Google Cloud, Azure, Oracle Cloud, DigitalOcean, Hetzner and other providers, and a script that
+  installs while the server is created (user data): <https://panel.nvma.site/install/>.
 - Options: `--port`, `--entry`, `--admin`, `--password`, `--php 8.4|none`, `--email`, `--domain`, `--no-firewall`, `--swap`,
   `--upgrade` (see `--help`).
 
@@ -85,7 +87,7 @@ Service status: [status.nvma.site](https://status.nvma.site/).
 
 ## Tiếng Việt
 
-**Control panel nhẹ cho VPS/Server của bạn.** Website, database, email, ứng dụng Node/Go và game server trên một giao diện
+**Control panel nhẹ cho Cloud/VPS/Server của bạn.** Website, database, email, ứng dụng Node/Go và game server trên một giao diện
 gọn gàng.
 
 [Trang sản phẩm](https://panel.nvma.site/) · [Hướng dẫn](https://panel.nvma.site/docs/?lang=vi) · [Bảng giá](https://license.nvma.site/) · [Nhật ký thay đổi](CHANGELOG.md) · [Báo lỗi](../../issues)
@@ -94,7 +96,7 @@ gọn gàng.
 
 ### Cài đặt
 
-Trên VPS, cloud server hoặc máy chủ riêng **mới cài** Ubuntu 22.04 / 24.04, Debian 12 / 13, AlmaLinux 9, Rocky Linux 9 hoặc
+Trên máy cloud, VPS hoặc máy chủ riêng **mới cài** Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, AlmaLinux 9, Rocky Linux 9 hoặc
 Oracle Linux 9 (amd64 hoặc arm64; KVM, Xen, VMware, Hyper-V hoặc máy thật; RAM 512 MB, khuyên dùng 1 GB; không chạy trong
 container OpenVZ/LXC):
 
@@ -104,10 +106,12 @@ curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/latest/download/install
 
 Cài xong, địa chỉ panel và mật khẩu admin được in ra màn hình và lưu ở `/root/nvma-credentials.txt`.
 
-- **Bản hiện tại: 0.4.2.** Cài một phiên bản cụ thể:
-  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.4.2/install.sh | sudo bash`
+- **Bản hiện tại: 0.5.0.** Cài một phiên bản cụ thể:
+  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.5.0/install.sh | sudo bash`
 - Nếu nhà cung cấp có **tường lửa trong trang quản trị** (Oracle Cloud, AWS, Google Cloud, Azure luôn có; nhiều nhà cung cấp
   VPS có tuỳ chọn này), mở cả ở đó các cổng 80, 443, cổng panel (trình cài in ra) và **cổng panel + 1** (phpMyAdmin/Adminer).
+- Hướng dẫn từng bước cho AWS, Google Cloud, Azure, Oracle Cloud, DigitalOcean, Hetzner và các nhà cung cấp khác, kèm
+  script cài ngay lúc tạo máy (user data): <https://panel.nvma.site/install/>.
 - Tuỳ chọn: `--port`, `--entry`, `--admin`, `--password`, `--php 8.4|none`, `--email`, `--domain`, `--no-firewall`, `--swap`,
   `--upgrade` (xem `--help`).
 
