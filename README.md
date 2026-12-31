@@ -21,8 +21,8 @@ curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/latest/download/install
 
 The panel address and the admin password are printed at the end and saved to `/root/nvma-credentials.txt`.
 
-- **Current release: 0.5.0.** A specific version:
-  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.5.0/install.sh | sudo bash`
+- **Current release: 0.5.1.** A specific version:
+  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.5.1/install.sh | sudo bash`
 - If your provider has a **firewall in its dashboard** (always on Oracle Cloud, AWS, Google Cloud and Azure; optional at
   many VPS providers), allow ports 80, 443, the panel port (printed by the installer) and **the panel port + 1**
   (phpMyAdmin/Adminer) there too.
@@ -106,8 +106,8 @@ curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/latest/download/install
 
 Cài xong, địa chỉ panel và mật khẩu admin được in ra màn hình và lưu ở `/root/nvma-credentials.txt`.
 
-- **Bản hiện tại: 0.5.0.** Cài một phiên bản cụ thể:
-  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.5.0/install.sh | sudo bash`
+- **Bản hiện tại: 0.5.1.** Cài một phiên bản cụ thể:
+  `curl -fsSL https://github.com/nbtnvma/nvmapanel/releases/download/v0.5.1/install.sh | sudo bash`
 - Nếu nhà cung cấp có **tường lửa trong trang quản trị** (Oracle Cloud, AWS, Google Cloud, Azure luôn có; nhiều nhà cung cấp
   VPS có tuỳ chọn này), mở cả ở đó các cổng 80, 443, cổng panel (trình cài in ra) và **cổng panel + 1** (phpMyAdmin/Adminer).
 - Hướng dẫn từng bước cho AWS, Google Cloud, Azure, Oracle Cloud, DigitalOcean, Hetzner và các nhà cung cấp khác, kèm

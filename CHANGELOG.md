@@ -3,6 +3,24 @@
 All notable changes to NVMA Panel. Versions follow [Semantic Versioning](https://semver.org/).
 To upgrade, open **Panel settings → Updates → Update now**, or run the install command with `--upgrade`.
 
+## 0.5.1 — 2026-12-31
+
+### Added
+- **The panel tells you when a new version is out.** It looks for a newer version every few hours. An
+  administrator then sees a notice on the Dashboard with **What's new** and **Update**, and a mark in the sidebar
+  next to Panel settings and next to the version number. The alert channel gets one message per version, on the
+  Free edition too. The notice can be hidden until the next version; a release with a security fix is shown more
+  strongly and cannot be hidden. From a shell: `nvma update check`.
+
+### Changed
+- System upgrades.
+
+### Fixed
+- **Ubuntu: the move of PHP packages to packages.sury.org could stop half-way.** On servers where `apt-get update`
+  refused the old PPA after it was renamed, the upgrade to 0.5.0 printed "the PHP package source was not switched"
+  and the system's package list could no longer be refreshed. The panel now removes the old source before it
+  refreshes the list. Upgrading to this version finishes the move; nothing else is needed.
+
 ## 0.5.0 — 2026-12-23
 
 ### Added
